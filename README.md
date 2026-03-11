@@ -1,91 +1,125 @@
-# بقالة العامري - نظام نقاط البيع
+# Alamery Grocery Store POS System
 
-نظام نقاط بيع سطح مكتب لمتجر بقالة صغير. يعمل محلياً دون اتصال بالإنترنت.
+A desktop **Point of Sale (POS)** and store operations system built for small-to-medium grocery businesses.  
+The application is designed to run **locally (offline-first)** with an Arabic RTL user interface, role-based access control, and SQLite persistence.
 
-## المتطلبات
+---
 
-- Python 3.12 أو أحدث
-- Windows / Linux / macOS
+## Key Features
 
-## التثبيت
+- **POS Sales Workflow** with cashier-focused screens
+- **Inventory & Product Management**
+- **Customers & Debt Tracking**
+- **Suppliers & Purchase Invoices**
+- **Sales/Purchase Returns**
+- **Expense Management**
+- **Shift Management**
+- **Reports** (including permission-based report visibility)
+- **Settings & Backup Management**
+- **Role-based Permissions** and secure password hashing (bcrypt)
+- **Automatic backup on application close**
+
+---
+
+## Tech Stack
+
+- **Python 3.12+**
+- **PySide6** (Desktop UI)
+- **SQLAlchemy** (ORM)
+- **SQLite** (local database)
+
+---
+
+## Requirements
+
+- Python 3.12 or later
+- Windows, Linux, or macOS
+
+---
+
+## Installation
 
 ```bash
-# إنشاء بيئة افتراضية (موصى به)
+# 1) Create a virtual environment (recommended)
 python -m venv venv
 
-# تفعيل البيئة الافتراضية
+# 2) Activate it
 # Windows:
 venv\Scripts\activate
 
 # Linux/macOS:
 source venv/bin/activate
 
-# تثبيت المتطلبات
+# 3) Install dependencies
 pip install -r requirements.txt
 ```
 
-## التشغيل
+---
+
+## Run the Application
 
 ```bash
 python main.py
 ```
 
-## تهيئة قاعدة البيانات والبيانات الأولية
+---
+
+## Database Initialization & Seeding
 
 ```bash
-# إنشاء الجداول فقط
+# Create database tables only
 python scripts/init_db.py
 
-# إنشاء الجداول + إدخال البيانات الأولية (مالك، كاشير، وحدات، إلخ)
+# Create tables + seed initial data (owner, cashier, units, etc.)
 python scripts/init_db.py --seed
 ```
 
-**بيانات الدخول الافتراضية:**
-- مالك: `owner` / `owner123`
-- كاشير: `cashier` / `cashier123`
+### Default Credentials
 
-**بعد ترقية نظام المصادقة (bcrypt):** إذا كانت قاعدة البيانات تحتوي على مستخدمين قديمين، نفّذ:
+- **Owner:** `owner` / `owner123`
+- **Cashier:** `cashier` / `cashier123`
+
+If your database was created before the bcrypt password upgrade, run:
+
 ```bash
 python scripts/init_db.py --update-passwords
 ```
 
-## هيكل المشروع
+---
 
-```
+## Project Structure
+
+```text
 Alamery_System_Store/
-├── config/              # الإعدادات
+├── config/                 # Global app and path settings
 │   └── settings.py
+├── data/                   # SQLite DB + generated backups (auto-created)
+├── docs/
+│   └── SCHEMA.md           # Database schema reference
+├── scripts/
+│   ├── init_db.py          # DB initialization and optional seeding
+│   └── seed_data.py        # Seed/default data logic
 ├── src/
-│   ├── core/            # قاعدة البيانات والكلاسات الأساسية
-│   │   ├── base.py      # SQLAlchemy Base
-│   │   └── database.py  # اتصال قاعدة البيانات
-│   ├── models/          # نماذج SQLAlchemy (للتوسع)
-│   ├── repositories/    # طبقة الوصول للبيانات (للتوسع)
-│   ├── services/        # منطق الأعمال (للتوسع)
-│   └── ui/              # واجهة المستخدم
-│       ├── login_window.py
-│       └── dashboard.py
-├── data/                # قاعدة البيانات (تُنشأ تلقائياً)
-├── main.py              # نقطة الدخول
+│   ├── core/               # Database/session/security/permissions core
+│   ├── models/             # SQLAlchemy domain models
+│   ├── repositories/       # Data access layer
+│   ├── services/           # Business logic layer
+│   └── ui/                 # PySide6 windows and dialogs
+├── main.py                 # Application entry point
 ├── requirements.txt
 └── README.md
 ```
 
-## الوحدات المخططة (مراحل مستقبلية)
+---
 
-- المبيعات (POS)
-- المخزون
-- ديون العملاء
-- الموردون
-- المشتريات
-- المرتجعات
-- المصروفات
-- ورديات الكاشير
-- التقارير
-- طباعة الإيصالات الحرارية
-- صلاحيات المستخدمين
-- النسخ الاحتياطي عند الإغلاق
+## Notes
 
-## الرخصة
+- The UI is optimized for **Arabic RTL layouts**.
+- The application is intended for **local/internal business usage**.
+- Database and backups are stored inside the `data/` directory.
 
-للاستخدام الداخلي - بقالة العامري
+---
+
+## License
+
+Internal use only — Alamery Grocery Store.
